@@ -2,6 +2,7 @@ import { registerschema } from "../component/component formschema/registerschema
 import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import API from "../component/api";
 
 function Register() {
     const navigate = useNavigate()
@@ -16,11 +17,12 @@ function Register() {
       console.log(response)
        if(response.data.success===true){
       alert("Register success");
-      navigate("/login",{state:data});
+      navigate("/login");
      }
-   }catch(error){
+    }catch(error){
     console.log(error)
-} 
+    } 
+  }
     return (
     <form onSubmit={handleSubmit(onsubmitdata)} 
     className="bg-black mx-auto mt-16 flex w-full max-w-md flex-col rounded-xl bg-gray-800 p-8 shadow-lg" > 
@@ -46,5 +48,5 @@ function Register() {
     </form>
  )
 }
-}
+
 export default Register

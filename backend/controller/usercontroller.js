@@ -26,4 +26,25 @@ const registerUser = async (req, res) => {
     }
 }
 
+const loginuser = async(req,res) => {
+    const {email, password} = req.body
+
+    const user = await user.findOne({email})
+    if(!user){
+        returnres.status(400).json({
+            success : false,
+            message : "no uservid found"
+        })
+    }
+    if(user.password !== password){
+        return res.status(400).json({
+            success: false,
+            message: "password was wrong"
+        })
+    }
+    
+}
+
+
+
 module.exports = { registerUser }
