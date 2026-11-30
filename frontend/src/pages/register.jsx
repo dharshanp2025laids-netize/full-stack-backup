@@ -9,13 +9,20 @@ function Register() {
         resolver: zodResolver(registerschema)
     });
 
-   function onsubmit(data) {
+   const onsubmitdata = async (data)=> {
     console.log(data);
-    alert("Register success");
-    navigate("/login",{state:data});
+     try{
+      const response=await API.post("/api/user/register",data)
+      console.log(response)
+       if(response.data.success===true){
+      alert("Register success");
+      navigate("/login",{state:data});
+     }
+   }catch(error){
+    console.log(error)
 } 
     return (
-    <form onSubmit={handleSubmit(onsubmit)} 
+    <form onSubmit={handleSubmit(onsubmitdata)} 
     className="bg-black mx-auto mt-16 flex w-full max-w-md flex-col rounded-xl bg-gray-800 p-8 shadow-lg" > 
       <input type='text' required placeholder="Enter your username" name="username"{...register("name")}
          className="bg-white mx-auto mt-16 flex w-full max-w-md flex-col rounded-xl bg-gray-600 p-8 shadow-lg">
@@ -38,5 +45,6 @@ function Register() {
       >submit</button></>
     </form>
  )
+}
 }
 export default Register
