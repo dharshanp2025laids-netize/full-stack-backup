@@ -1,41 +1,58 @@
-import { useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
-
+import { useState } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
+import API from '../component/api'
 
 function Login() {
-  const navigate = useNavigate();
-  const location =useLocation();
-   const[logindata,setLogindata]=useState({
-    username:"",
-    password:""
-  })
 
-  function handlechange(e){setLogindata({
-    ...logindata,
-    [e.target.name]:e.target.value
-  })}
+    //const [email, setEmail] = useState("")
+    //const [password, setPassword] = useState("")
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    const registerdata = location.state || {};
-    console.log("login page",logindata)
-    if (logindata.username === registerdata.name && logindata.password === registerdata.password){
-      console.log("if success",logindata)
-      navigate("/dashboard",{state:logindata});
-    } else {
-      console.log("Credentialerrror")
-  }}
+    const navigate = useNavigate()
 
-  return ( 
-     <>
-    
-    <form onSubmit={handleSubmit}>
-      <input type='text' required placeholder="Enter your username" name="username" onChange={handlechange}/>
-      <input type='password' required placeholder="Enter your password" name="password" onChange={handlechange}/>
-      <button type="submit">Submit</button>
-    </form>
-    </>
-  )
+    const[logindata,setLogindata] = useState({
+        email:"",
+        password:""
+    })
+    const location = useLocation()
+    const registerdata = location.state
+
+    function handleChange(e){
+        e.preventDefault();
+        setLogindata({
+            ...logindata,
+            [e.target.name]:e.target.value
+        })
+    }
+
+    const handleSubmit = async (event) => {
+        event.preventDefault();
+        try{
+           const response = await API.post("/api/users/login", logindata)
+           if(response.data.success === true){
+               alert("login success");
+             navigate("/dashboard",{state: response.data.user})
+           }
+       } catch(error){
+         console.log(error.response.data);
+      }
+    };
+  return (
+   <div className="min-h-screen flex items-center justify-center ">
+    <div className="w-full max-w-md bg-blue p-6 rounded-x1 shadow-1g">
+        <h1 className="text-2xl font-bold text-center mb-6">Login Page</h1>
+          <br></br>
+            <form onSubmit={handleSubmit} className="space-y-0">
+              <label>email:</label>
+              <input type="email" required id ="username"placeholder="Enter email" name="email" onChange={handleChange}  className="w-full border rounded-lg p-3"/>
+              <br /><br />
+              <label>Password:</label>
+              <input type="password" required id= "password" placeholder="Enter password" name="password" onChange={handleChange} className="w-full border rounded-lg p-3" />
+              <br /><br />
+            <button type="submit" >Login</button>
+           </form>
+      </div>
+     </div>
+    )
 }
 
 export default Login

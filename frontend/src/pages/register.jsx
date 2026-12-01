@@ -2,30 +2,37 @@ import { registerschema } from "../component/component formschema/registerschema
 import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import API from "../component/api";
+import API from "../component/api"
 
-function Register() {
-    const navigate = useNavigate()
+
+function Register(){
+    const navigate = useNavigate();
     const {register, handleSubmit, formState:{errors}}=useForm({
         resolver: zodResolver(registerschema)
-    });
+    })
 
-   const onsubmitdata = async (data)=> {
-    console.log(data);
-     try{
-      const response=await API.post("/api/user/register",data)
-      console.log(response)
+   const onsubmitdata = async(data)=> {
+    try{
+    console.log(data)
+     
+      const response = await API.post("/api/users/register",data);
+
        if(response.data.success===true){
+          console.log("going to login page")
       alert("Register success");
       navigate("/login");
      }
-    }catch(error){
-    console.log(error)
-    } 
+    }
+   catch(error){
+    console.log(error.response?.data || error.message);
+}
   }
     return (
-    <form onSubmit={handleSubmit(onsubmitdata)} 
-    className="bg-black mx-auto mt-16 flex w-full max-w-md flex-col rounded-xl bg-gray-800 p-8 shadow-lg" > 
+     
+        
+    <form onSubmit={handleSubmit(onsubmitdata)} className="bg-blue mx-auto mt-16 flex w-full max-w-md flex-col rounded-xl bg-gray-800 p-8 shadow-lg">
+        <div>
+          <h1 className="text-center font-bold text-gray-500 text-5xl ">REGISTER PAGE</h1>
       <input type='text' required placeholder="Enter your username" name="username"{...register("name")}
          className="bg-white mx-auto mt-16 flex w-full max-w-md flex-col rounded-xl bg-gray-600 p-8 shadow-lg">
     </input>
@@ -43,9 +50,11 @@ function Register() {
         </input>
       <p className="mb-5 mt-2 min-h-[1.10rem] text-xs text-red-500">{errors.age?.message}</p>
       <><button type="submit"
-         className="mt-1 rounded-lg bg-white-500 py-3 font-bold text-white transition hover:bg-black-600 active:scale-95q"
-      >submit</button></>
+         className="block w-full text-gray-500 font-bold">
+      submit</button></>
+        </div>
     </form>
+    
  )
 }
 

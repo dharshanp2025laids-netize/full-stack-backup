@@ -1,13 +1,30 @@
 const User = require("../models/user")
+const bcrypt = require("bcrypt")
 
 const registerUser = async (req, res) => {
     try {
         const { name, email, password, age } = req.body
+        // if(!name || !password || !email ||!age){
+        //     return res.status(400).json({
+        //         success:false,
+        //         message:"all fields are require"
+        //     })
+        // }
 
+      const extinguser=await User.findOne({email})
+        if(extinguser){
+            return res.status(409).json({
+                success :false,
+                message:"email already exist",
+                data: email
+            })
+        }
+
+        const hasedpassword = await bcrypt.hash(password, 10);
         const user = new User({
             name,
             email,
-            password,
+            password: hasedpassword,
             age
         })
 
@@ -17,34 +34,85 @@ const registerUser = async (req, res) => {
             message: "data stored successfully",
             data: user
         })
+
     } catch (error) {
+         if (error.message === "validation Error"){
+            return res.status(400).json({
+                success: false,
+                message: error.message
+            })
+        }
+        if (error.code === 11000){
+            return res.status(409).json({
+            success: false,
+            message: "Email not valid"
+    })
+}
         res.status(500).json({
             success: false,
             message: "Registration failed",
-            data: error
+            data: error.message
         })
     }
 }
 
-const loginuser = async(req,res) => {
-    const {email, password} = req.body
+   const loginUser =async(req,res)=>{
+    try{
+        const {email,password}=req.body;
+        const user = await User.findOne({email})
+        if(!user){
+            return res.status(400).json({
+                success:false,
+                message:"User not found"
+            })
+        }
 
-    const user = await user.findOne({email})
-    if(!user){
-        returnres.status(400).json({
-            success : false,
-            message : "no uservid found"
+        const validpassword = await bcrypt.compare(
+             password,user.password
+)
+        
+        
+        if(!validpassword){
+            return res.status(400).json({
+                success:false,
+                message: "Password not matched"
+            })
+        }
+        return res.status(200).json({
+            success:true,
+            message:"Login Successfully",
+            data :{
+            name:user.name,
+            email:user.email,
+            id:user._id,
+            password:user.password,
+            age:user.age
+            }
         })
     }
-    if(user.password !== password){
-        return res.status(400).json({
-            success: false,
-            message: "password was wrong"
-        })
+    catch(error) {
+        return res.status(500).json({
+        success: false,
+        message: "Login failed"
+    });
+}}
+
+    const getUsers = async (req,res) =>{
+        try{
+            const users = await User.find().select("-password")
+            res.status(200).json({
+                success: true,
+                message: "datafetched",
+                data: users
+            })
+        }catch (error){
+            res.status(500).json({
+                success: false,
+                message: error.message
+            })
+        }
     }
-    
-}
 
 
 
-module.exports = { registerUser }
+module.exports = {registerUser, loginUser, getUsers}
