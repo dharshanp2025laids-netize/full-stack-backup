@@ -18,9 +18,8 @@ function Register(){
       const response = await API.post("/api/users/register",data);
 
        if(response.data.success===true){
-          console.log("going to login page")
-      alert("Register success");
-      navigate("/login");
+          console.log("going to login page Register success");
+        navigate("/login");
      }
     }
    catch(error){
@@ -54,6 +53,7 @@ function Register(){
       submit</button></>
         </div>
     </form>
+    
     
  )
 }

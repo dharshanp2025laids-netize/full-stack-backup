@@ -14,7 +14,7 @@ function Login() {
         password:""
     })
     const location = useLocation()
-    const registerdata = location.state
+
 
     function handleChange(e){
         e.preventDefault();
@@ -29,10 +29,11 @@ function Login() {
         try{
            const response = await API.post("/api/users/login", logindata)
            if(response.data.success === true){
-               alert("login success");
-             navigate("/dashboard",{state: response.data.user})
+            localStorage.setItem("token",response.data.token)
+            alert("login success");
+            navigate("/dashboard",{state: response.data.user})
            }
-       } catch(error){
+       }catch(error){
          console.log(error.response.data);
       }
     };

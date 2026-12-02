@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom"
-import API from "../component/api"
+import API from "../component/api";
 
 function Dashboard(){
 
@@ -16,8 +16,9 @@ function Dashboard(){
     },[]) 
 
     const checkendpoint = async ()=>{
-       // const response = await API.get("/api/get");
-        //console.log(response.data,response.message);
+        const response = await API.get("/api/get");
+        console.log(response.data);
+       
     }
 
     return(

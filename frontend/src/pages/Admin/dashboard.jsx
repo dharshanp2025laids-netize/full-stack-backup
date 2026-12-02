@@ -4,24 +4,32 @@ function AdminDashboard() {
     const [userdata, setUserdata] = useState([]);
 
     useEffect(() => {
+
         const getdata = async () => {
         try {
-             
-        const response = await API.get
-        ("/api/users/getUsers");
-         getdata()
-         if(response.data.success === true){
+
+            const token = localStorage.getItem("token");
+            const response = await API.get("/api/users/getusers",{
+            header:{
+                Authorization: `Bearer ${token}`
+            }
+        });
+         
+         if (response.data.success === true){
             setUserdata(response.data.data);
         }
         else{
             console.log(response.data.message)
         }
-    }catch(error){
+    }
+        catch (error) {
         console.error(error.response.data);
        
-    }
+        }
     };
+
     getdata();
+
     }, [])
   
 
