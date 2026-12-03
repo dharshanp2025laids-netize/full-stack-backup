@@ -10,13 +10,14 @@ function AdminDashboard() {
 
             const token = localStorage.getItem("token");
             const response = await API.get("/api/users/getusers",{
-            header:{
+            headers:{
                 Authorization: `Bearer ${token}`
             }
         });
          
          if (response.data.success === true){
             setUserdata(response.data.data);
+
         }
         else{
             console.log(response.data.message)

@@ -23,7 +23,7 @@ const authmiddleware = async (req, res, next) => {
         process.env.JWT_SECRET
     )
 
-    const user = await User.findById(decoded.id).select("_id")
+    const user = await User.findById(decoded.id).select("_id role")
 
     if(!user){
         return res.status(400).json({
@@ -34,7 +34,7 @@ const authmiddleware = async (req, res, next) => {
 
     req.user = {
         id: user._id,
-        role: "admin"
+        role: user.role
     }
 
     next();
