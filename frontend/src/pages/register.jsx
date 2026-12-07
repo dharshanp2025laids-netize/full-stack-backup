@@ -2,8 +2,7 @@ import { registerschema } from "../component/component formschema/registerschema
 import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import API from "../component/api"
-
+import API from "../component/api";
 
 function Register(){
     const navigate = useNavigate();
@@ -29,6 +28,7 @@ function Register(){
       console.log(error.response.data );
 }
   }
+  
     return (
      
         

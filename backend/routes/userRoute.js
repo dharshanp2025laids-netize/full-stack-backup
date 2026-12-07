@@ -8,6 +8,7 @@ const authmiddleware = require("../middleware/authmiddleware");
 const authorizedrole = require("../middleware/rolemiddleware")
 
 
+
 router.get("/getusers",
     authmiddleware,
     authorizedrole("admin"),
@@ -16,4 +17,5 @@ router.get("/getusers",
 
 router.get("/getuserbyid",authmiddleware,getuserdata)
 
+router.patch("/updateuser",authmiddleware,authorizedrole("admin"), updateuserprofoile)
 module.exports = router;
