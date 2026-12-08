@@ -4,16 +4,16 @@ const getusers = async(req,res) =>{
     try{
         const users = await User.find().select("-password")
         res.status(200).json({
-            success:true,
-            message:"data fetched",
-            data:users
+            success: true,
+            message: "data fetched",
+            data: users
         })
-    }
-    catch(error){
+    
+    } catch(error){
     res.status(500).json({
-        success:false,
-        message:"data missing"
-    });
+        success: false,
+        message: "data missing"
+    })
 }
 }
 
@@ -42,7 +42,7 @@ const getuserdata= async(req,res)=>{
     }
 }
 
-const updateuserprofoile = async( req,res,next)=>{
+const updateuserprofile = async( req,res,next)=>{
     try{
         const {name,email,age} = req.body;
         const update = {}
@@ -81,34 +81,5 @@ const updateuserprofoile = async( req,res,next)=>{
         next(error)
     }
 }
- module.exports = {getusers, getuserdata, updateuserprofoile};
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-module.exports = {getusers, getuserdata};
+ module.exports = {getusers, getuserdata, updateuserprofile}

@@ -14,7 +14,6 @@ const registerUser = async(req, res) =>{
            // })
        // }
         const existinguser = await User.findOne({email})
-        console.log(existinguser)
         if(existinguser){
             return res.status(409).json({
                 success:false,
@@ -32,14 +31,17 @@ const registerUser = async(req, res) =>{
             password:hasedpassword ,
             age
         })
-        console.log(data)
 
         await data.save()
-        console.log("after save")
         res.status(200).json({
             success: true,
             message: "Data stored successfully",
-            data: data
+            data: {
+                id: data._id,
+                name: data.name,
+                email: data.email,
+                age: data.age
+            }
         })
 
     }catch(error){
@@ -89,7 +91,6 @@ const loginUser = async(req,res) =>{
 
         }
     )
-    console.log(token)
         res.status(200).json({
                 success: true,
         message: "login success",
