@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import API from '../component/api'
-import { jwtDecode }from "jwt-Decode";
+import { jwtDecode }from "jwt-decode";
 
 function Login() {
 
