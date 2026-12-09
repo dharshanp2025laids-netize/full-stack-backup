@@ -1,6 +1,6 @@
 function AdminSettings() {
     return ( 
-        <div>Admin Settings</div>
+        <div>Admin Settings </div>
      );
 }
 
