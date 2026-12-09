@@ -7,7 +7,7 @@ const dotenv = require("dotenv");
 dotenv.config();
 
 const authRoutes = require("./routes/authroute");
-const userRoutes = require("./routes/userroute");
+const userRoutes = require("./routes/userRoute");
 
 const errormiddleware = require("./middleware/errorhandlingmiddleware");
 const limiter = require("./middleware/ratelimitmiddleware");
@@ -15,7 +15,8 @@ const limiter = require("./middleware/ratelimitmiddleware");
 const app = express();
 
 const allowedorigins = [
-   "http://localhost:5173"
+   "http://localhost:5173",
+   "https://full-stack-backup.vercel.app"
 ];
 
 const corsOptions = {
