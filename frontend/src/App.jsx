@@ -10,9 +10,9 @@ import Calendar from "./pages/calendar";
 import Client from "./pages/clients";
 import Register from "./pages/register";
 import AdminDashboard from "./pages/Admin/dashboard";
-import Admin from "./pages/admin/adminlayout";
-import AdminUserdetails from "./pages/admin/userdetails";
-import AdminSettings from "./pages/admin/settings";
+import Admin from "./pages/Admin/adminlayout";
+import AdminUserdetails from "./pages/Admin/userdetails";
+import AdminSettings from "./pages/Admin/settings";
 
 function App() {
  
