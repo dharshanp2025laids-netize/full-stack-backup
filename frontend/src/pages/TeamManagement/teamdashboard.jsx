@@ -161,7 +161,7 @@ function TeamDashboard() {
       />
 
       {loading ? (
-        <LoadingSpinner label="Loading live dashboard metrics..." />
+        < LoadingSpinner label="Loading live dashboard metrics..." />
       ) : (
         <div className="space-y-6">
           {/* Welcome Banner + Workflow Progress */}

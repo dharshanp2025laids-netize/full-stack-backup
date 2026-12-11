@@ -85,11 +85,11 @@ function Project() {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleCreateProject = async (e) => {
+  const  handleCreateProject = async (e) => {
     e.preventDefault();
     setNotification(null);
 
-    if (!form.title.trim() || !form.description.trim()) {
+    if  (!form.title.trim() || !form.description.trim()) {
       setNotification({
         type: "error",
         message: "Project Name and Project Description are required.",
