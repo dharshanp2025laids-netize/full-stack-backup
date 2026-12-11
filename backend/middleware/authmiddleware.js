@@ -21,7 +21,7 @@ const authmiddleware = async (req, res, next) => {
         }
 
         const decoded = jwt.verify(token, process.env.JWT_SECRET);
-        const user = await User.findById(decoded.id).select("_id role");
+        const user = await User.findById(decoded.id).select("_id name email role");
 
         if(!user){
             return res.status(401).json({
@@ -32,6 +32,9 @@ const authmiddleware = async (req, res, next) => {
 
         req.user = {
             id: user._id,
+            _id: user._id,
+            name: user.name,
+            email: user.email,
             role: user.role
         };
 

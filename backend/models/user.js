@@ -26,15 +26,16 @@ const userSchema = new mongoose.Schema({
         required: true
     },
 
-    role:{
-        type: String,
-        default: "user"
-    },
-
     profilePhotokey:{
         type: String,
         default: null
     },
+
+    role: {
+  type: String,
+  enum: ["Admin", "Incharge", "User", "admin", "incharge", "user"],
+  default: "User"
+}
 })
 
 module.exports=mongoose.model("User",userSchema); 

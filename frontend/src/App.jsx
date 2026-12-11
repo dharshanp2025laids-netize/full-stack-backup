@@ -1,43 +1,86 @@
-
-import {BrowserRouter,Routes,Route} from "react-router-dom";
-import Login from './pages/login'
-import Project from './pages/project'
-import Tasks from './pages/tasks'
-import Team from "./pages/team";
-import Setting from "./pages/setting";
-import Dashboard from "./pages/dashboard";
-import Calendar from "./pages/calendar";
-import Client from "./pages/clients";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import ProtectedRoute from "./component/ProtectedRoute";
+import { getCurrentUser, isAdminRole } from "./component/auth";
+import Login from "./pages/login";
 import Register from "./pages/register";
-import AdminDashboard from "./pages/Admin/dashboard";
-import Admin from "./pages/Admin/adminlayout";
-import AdminUserdetails from "./pages/Admin/userdetails";
-import AdminSettings from "./pages/Admin/settings";
+import Team from "./pages/team";
+import TeamDashboard from "./pages/TeamManagement/teamdashboard";
+import Project from "./pages/TeamManagement/project";
+import Tasks from "./pages/TeamManagement/tasks";
+import TasksUser from "./pages/TeamManagement/tasksuser";
+
+function RoleFallbackRedirect() {
+  const user = getCurrentUser();
+  if (!user) return <Navigate to="/" replace />;
+  return <Navigate to={isAdminRole(user) ? "/team-dashboard" : "/tasks-user"} replace />;
+}
 
 function App() {
- 
   return (
-     <>
     <BrowserRouter>
       <Routes>
-        <Route path = "/" element = {<Login/>}/>
-        <Route path = "/project" element = {<Project/>}/>
-        <Route path = "/tasks" element= {<Tasks/>}/>
-        <Route path="/team" element={<Team />} />
-        <Route path = "/setting" element= {<Setting/>}/>
-        <Route path = "/calendar" element= {<Calendar/>}/>
-        <Route path = "/client" element= {<Client/>}/>
-        <Route path = "/dashboard" element= {<Dashboard/>}/>
-        <Route path = "/register" element= {<Register/>}/>
-        <Route path ="/admin" element= {<Admin/>}>
-          <Route path ="dashboard" element= {<AdminDashboard/>}/>
-          <Route path ="userdetails" element= {<AdminUserdetails/>}/>
-          <Route path ="settings" element= {<AdminSettings/>}/>
-        </Route>
+        {/* Public Routes */}
+        <Route path="/" element={<Login />} />
+        <Route path="/login" element={<Navigate to="/" replace />} />
+        <Route path="/register" element={<Register />} />
+
+        {/* Admin Protected Routes */}
+        <Route
+          path="/team-dashboard"
+          element={
+            <ProtectedRoute requireAdmin>
+              <TeamDashboard />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/project"
+          element={
+            <ProtectedRoute requireAdmin>
+              <Project />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/team"
+          element={
+            <ProtectedRoute requireAdmin>
+              <Team />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/tasks"
+          element={
+            <ProtectedRoute requireAdmin>
+              <Tasks />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Authenticated User (Employee + Admin) Task Page */}
+        <Route
+          path="/tasks-user"
+          element={
+            <ProtectedRoute>
+              <TasksUser />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Helpful Aliases */}
+        <Route path="/teamdashboard" element={<Navigate to="/team-dashboard" replace />} />
+        <Route path="/team-projects" element={<Navigate to="/project" replace />} />
+        <Route path="/team-users" element={<Navigate to="/team" replace />} />
+        <Route path="/team-tasks" element={<Navigate to="/tasks" replace />} />
+        <Route path="/tasksuser" element={<Navigate to="/tasks-user" replace />} />
+        <Route path="/admin/*" element={<Navigate to="/team-dashboard" replace />} />
+
+        {/* Catch-all */}
+        <Route path="*" element={<RoleFallbackRedirect />} />
       </Routes>
     </BrowserRouter>
-    </>
-  )
+  );
 }
 
 export default App;

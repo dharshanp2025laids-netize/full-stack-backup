@@ -9,11 +9,11 @@ dotenv.config();
 const authRoutes = require("./routes/authroute");
 const userRoutes = require("./routes/userRoute");
 const taskRoutes = require("./routes/taskroutes");
-const projectRoutes = require("./routes/projectRoutes");
+const teamRoute = require("./routes/teamroutes");
+const projectRoute = require("./routes/projectroutes");
 
 
 const errormiddleware = require("./middleware/errorhandlingmiddleware");
-const limiter = require("./middleware/ratelimitmiddleware");
 
 const app = express();
 
@@ -37,12 +37,13 @@ const corsOptions = {
 app.use(cors(corsOptions));
 app.use(express.json());
 
-app.use(limiter);
-
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/tasks", taskRoutes);
-app.use("/api/projects", projectRoutes);
+
+app.use("/api/teams", teamRoute);
+app.use("/api/projects", projectRoute);
+
 app.use(errormiddleware);
 
 connectDB()
